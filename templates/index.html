@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dynamic Cloud | Intelligent Load Balancing</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">D</span><div><b>dynamic cloud</b><small>INTELLIGENT INFRASTRUCTURE</small></div></div>
+      <div class="nav-label">WORKSPACE</div>
+      <a class="nav-item active" href="#overview">▦ <span>Overview</span></a>
+      <a class="nav-item" href="#servers">▤ <span>Server fleet</span></a>
+      <a class="nav-item" href="#performance">⌁ <span>Performance</span></a>
+      <div class="sidebar-bottom"><span class="live-dot"></span> Local simulation <small>v1.0</small></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><div class="eyebrow">CLOUD CONTROL CENTER</div><h1>Intelligent load balancing</h1><p>Predictive workload routing across a simulated server fleet.</p></div>
+        <div class="top-actions"><span class="status-pill"><i></i> SYSTEM ONLINE</span><button id="resetBtn" class="btn btn-ghost">↻ Reset</button><button id="runBtn" class="btn btn-primary">▶ Run simulation</button></div>
+      </header>
+
+      <section id="overview" class="section">
+        <div class="section-heading"><div><h2>System overview</h2><p>Live simulated telemetry and routing performance</p></div><span class="updated">Updated <b id="updatedAt">--:--:--</b></span></div>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-label">TOTAL REQUESTS</div><div class="metric-value" id="totalRequests">0</div><div class="metric-foot"><span class="pink-text">●</span> Processed by both strategies</div></article>
+          <article class="metric-card"><div class="metric-label">ML AVG RESPONSE</div><div class="metric-value"><span id="mlResponse">0</span><small>ms</small></div><div class="metric-foot">Predictive scheduler</div></article>
+          <article class="metric-card"><div class="metric-label">ROUND ROBIN RESPONSE</div><div class="metric-value"><span id="rrResponse">0</span><small>ms</small></div><div class="metric-foot">Baseline scheduler</div></article>
+          <article class="metric-card"><div class="metric-label">ML AVG CPU</div><div class="metric-value"><span id="mlCpu">0</span><small>%</small></div><div class="metric-foot">Across three ML servers</div></article>
+        </div>
+      </section>
+
+      <section id="servers" class="section">
+        <div class="section-heading"><div><h2>ML server fleet</h2><p>Predicted future load guides server selection</p></div><span class="legend"><i class="legend-pink"></i> Predicted load</span></div>
+        <div id="serverGrid" class="server-grid"></div>
+      </section>
+
+      <section id="performance" class="section chart-section">
+        <div class="section-heading"><div><h2>Performance analytics</h2><p>Comparison under the same simulated request volume</p></div><span class="tag">ML vs ROUND ROBIN</span></div>
+        <div class="chart-grid">
+          <article class="chart-card"><div class="chart-title">Average response time <span>milliseconds</span></div><canvas id="responseChart"></canvas></article>
+          <article class="chart-card"><div class="chart-title">Average CPU utilization <span>percent</span></div><canvas id="cpuChart"></canvas></article>
+        </div>
+      </section>
+      <footer>Dynamic Cloud · Academic simulation · Metrics are simulated, not production cloud measurements.</footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
