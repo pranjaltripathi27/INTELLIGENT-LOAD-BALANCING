@@ -27,7 +27,7 @@ python train_model.py
 python app.py
 ```
 
-Open https://youtube.com in your browser.
+Open https://intelligent-load-balancing-1.onrender.com/ in your browser.
 
 ## Notes and limitations
 - Dataset and server telemetry are synthetic. Results are for demonstration and must not be presented as production cloud benchmarks.
